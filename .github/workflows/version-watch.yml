@@ -118,3 +118,13 @@ jobs:
               : `Montee automatique vers ${process.env.CIBLE} declenchee : ${run}`;
             await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
             await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, state: 'closed' });
+
+  # Une veille planifiee en echec ouvre une issue, fermee au retour au vert.
+  notify:
+    needs: [check]
+    if: always() && github.ref == 'refs/heads/main'
+    uses: jbsky/hardened-ci/.github/workflows/watch-notify.yml@71d5eb7d2ee16e5d1fe8de6bb2ceb07d8ba086c2 # v1.7.1
+    permissions:
+      issues: write
+    with:
+      result: ${{ contains(needs.*.result, 'failure') && 'failure' || contains(needs.*.result, 'cancelled') && 'cancelled' || 'success' }}
