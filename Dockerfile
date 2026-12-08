@@ -18,8 +18,7 @@
 # =====================================================================
 ARG TRAEFIK_VERSION
 ARG TRAEFIK_SHA256
-# Pas d'ARG ALPINE_VERSION : les FROM epinglent tag ET digest en litteral, et
-# scripts/versions-build-args.py --check compare ce tag a .alpine.
+# Pas d'ARG ALPINE_VERSION : les FROM epinglent tag ET digest en litteral.
 
 # ---------------------------------------------------------------------
 #  fetch : archive source verifiee, dashboard prefabrique jete
