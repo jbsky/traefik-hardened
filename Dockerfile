@@ -182,7 +182,7 @@ RUN if [ -n "${HTTP_PROXY:-}" ]; then export YARN_HTTP_PROXY="${HTTP_PROXY}"; fi
 #  dans une image qui n'a aujourd'hui AUCUNE bibliotheque -- un plus mauvais
 #  echange que l'ASLR gagnee. Le binaire reste statique, comme chez l'amont.
 # ---------------------------------------------------------------------
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM golang:1.27-alpine@sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d AS builder
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 ARG TRAEFIK_VERSION
 RUN test -n "${TRAEFIK_VERSION}" \
@@ -259,7 +259,7 @@ RUN /tmp/overrides/go-overrides-apply.sh verify /tmp/overrides/go-overrides.json
 # ---------------------------------------------------------------------
 #  gobuilder : init statique (entrypoint, healthcheck, setup-dirs)
 # ---------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS gobuilder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d AS gobuilder
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /build
