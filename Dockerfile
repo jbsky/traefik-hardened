@@ -23,7 +23,7 @@ ARG TRAEFIK_SHA256
 # ---------------------------------------------------------------------
 #  fetch : archive source verifiee, dashboard prefabrique jete
 # ---------------------------------------------------------------------
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS fetch
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS fetch
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 ARG TRAEFIK_VERSION
 ARG TRAEFIK_SHA256
@@ -76,7 +76,7 @@ RUN test -s traefik/webui/static/index.html \
 #  binaire Traefik lui-meme -- l'amont ne publie ni signature ni somme pour
 #  cette archive non plus.
 # ---------------------------------------------------------------------
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS plugin
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS plugin
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 ARG CROWDSEC_BOUNCER_PLUGIN_VERSION
 ARG CROWDSEC_BOUNCER_PLUGIN_SHA256
@@ -117,7 +117,7 @@ RUN rm -rf examples .github tests .assets docker-compose.yml docker-compose.loca
 # ---------------------------------------------------------------------
 #  web : dashboard construit depuis les sources du tag
 # ---------------------------------------------------------------------
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS web
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS web
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 RUN --mount=type=secret,id=ca-certs,target=/tmp/ca-bundle.crt,required=false \
     if [ -f /tmp/ca-bundle.crt ]; then \
@@ -270,7 +270,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -ldflags
 #  prep : utilisateur, autorites, fuseaux -- et les assertions sur le binaire
 #  Le gabarit build-push construit et scanne ce stage a part (Trivy, SBOM).
 # ---------------------------------------------------------------------
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS prep
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS prep
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 # Rien de plus que ce que l'image finale emporte : ce stage est celui que la
 # CI scanne (Trivy, SBOM attestee), et chaque paquet de plus y ajoute des CVE
