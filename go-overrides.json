@@ -5,6 +5,79 @@
             "GO-2026-6107"
         ]
     },
+    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc": {
+        "version": "0.24.0",
+        "fixes": [
+            "CVE-2026-162186",
+            "CVE-2026-162188",
+            "CVE-2026-162195",
+            "GHSA-49pp-h3pg-v763",
+            "GHSA-fjhj-hvgg-j937",
+            "GHSA-g3pw-h497-xqr9"
+        ]
+    },
+    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp": {
+        "version": "0.24.0",
+        "fixes": [
+            "CVE-2026-162186",
+            "CVE-2026-162188",
+            "CVE-2026-162195",
+            "GHSA-49pp-h3pg-v763",
+            "GHSA-fjhj-hvgg-j937",
+            "GHSA-g3pw-h497-xqr9"
+        ]
+    },
+    "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc": {
+        "version": "1.48.0",
+        "fixes": [
+            "CVE-2026-162186",
+            "CVE-2026-162188",
+            "CVE-2026-162195",
+            "GHSA-49pp-h3pg-v763",
+            "GHSA-fjhj-hvgg-j937",
+            "GHSA-g3pw-h497-xqr9"
+        ]
+    },
+    "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp": {
+        "version": "1.48.0",
+        "fixes": [
+            "CVE-2026-162186",
+            "CVE-2026-162188",
+            "CVE-2026-162195",
+            "GHSA-49pp-h3pg-v763",
+            "GHSA-fjhj-hvgg-j937",
+            "GHSA-g3pw-h497-xqr9"
+        ]
+    },
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace": {
+        "version": "1.48.0",
+        "fixes": [
+            "CVE-2026-162188",
+            "GHSA-49pp-h3pg-v763"
+        ]
+    },
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc": {
+        "version": "1.48.0",
+        "fixes": [
+            "CVE-2026-162186",
+            "CVE-2026-162188",
+            "CVE-2026-162195",
+            "GHSA-49pp-h3pg-v763",
+            "GHSA-fjhj-hvgg-j937",
+            "GHSA-g3pw-h497-xqr9"
+        ]
+    },
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp": {
+        "version": "1.48.0",
+        "fixes": [
+            "CVE-2026-162186",
+            "CVE-2026-162188",
+            "CVE-2026-162195",
+            "GHSA-49pp-h3pg-v763",
+            "GHSA-fjhj-hvgg-j937",
+            "GHSA-g3pw-h497-xqr9"
+        ]
+    },
     "go.opentelemetry.io/otel/sdk/log": {
         "version": "1.47.0",
         "fixes": [
