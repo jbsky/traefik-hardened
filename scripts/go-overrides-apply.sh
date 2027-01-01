@@ -67,6 +67,13 @@ case "$mode" in
       echo "override ${module} : ${actuelle} -> ${version}"
       go get "${module}@v${version}"
     done
+    # `go get` n'inscrit dans go.sum que les empreintes des paquets qu'il
+    # nomme : un module monte en dependance (otel/log sous les exporteurs
+    # otlp) reste sans empreinte pour les AUTRES paquets qui l'importent
+    # (contrib/bridges/otellogrus), et `go build` -mod=readonly echoue en
+    # « missing go.sum entry » (build-push du 2026-12-30, issue #47).
+    # `go mod tidy` complete go.sum, toujours via sum.golang.org.
+    go mod tidy
     ;;
   verify)
     # Interroge le BINAIRE directement (`go version -m`, meme buildinfo que
